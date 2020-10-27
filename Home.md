@@ -1,5 +1,3 @@
-# gff-toolbox wiki
-
 <p align="left">
 <img src="https://github.com/fmalmeida/gff-toolbox/raw/master/images/GFF_ToolBox.png" alt="logo" width="300px"/>
 </p>
