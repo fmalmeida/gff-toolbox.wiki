@@ -84,10 +84,59 @@ ttagtaAGGTCTAATTCAATTTTTGGTGGCGATAATATTTGGCTTAGTCATAAAATACAGTATGGTATAATAATGTAAAG
 ...
 
 # Example
-## Converting a GFF to JSON
+## Converting a GFF to JSON, without grabbing sequences from genome
 gff-toolbox convert -i Kp_ref.gff -f json
 
 # Output
+{
+    ...,
+    {
+        "recid": "NC_016845.1",
+        "source": "RefSeq",
+        "type": "gene",
+        "start": "382",
+        "end": "822",
+        "score": ".",
+        "strand": "-",
+        "phase": ".",
+        "attributes": {
+            "ID": "gene-KPHS_00010",
+            "Dbxref": "GeneID:11849782",
+            "Name": "KPHS_00010",
+            "gbkey": "Gene",
+            "gene_biotype": "protein_coding",
+            "locus_tag": "KPHS_00010"
+        }
+    },
+    ...
+}
 
---- ERROR
+# Example
+## Converting a GFF to JSON, grabbing sequences from fasta
+gff-toolbox convert -i Kp_ref.gff -f json --fasta Kpneumoniae_genome.fasta
+
+# Output
+{
+    ...,
+    {
+        "recid": "NC_016845.1",
+        "source": "RefSeq",
+        "type": "gene",
+        "start": "382",
+        "end": "822",
+        "score": ".",
+        "strand": "-",
+        "phase": ".",
+        "attributes": {
+            "ID": "gene-KPHS_00010",
+            "Dbxref": "GeneID:11849782",
+            "Name": "KPHS_00010",
+            "gbkey": "Gene",
+            "gene_biotype": "protein_coding",
+            "locus_tag": "KPHS_00010"
+        },
+        "sequence": "TCAGAGCAAATTTTTCCAGGATCCCAGCCAGATTTCCGCTGGATCCTCCGGAATTTCGTGTTCAAGGACGTTGATCTTCAGCGTCTCACCGATCTGTTTTGCCCCGCAGGCCTTCAGCGCCGCTTCTAATTTATCGATCGCGCCGCAAAAGGTGTCGTATTCGCGGCTGCCGATCCCTATAGCGCCAAAGCGCACGGCGGAAAGATCGGCCTGCTTCTCCTGCAGCGCGTCATAGAAGGGAACCAGGTTGTCGGGAACGTCGCCGGCGCCATGGGTGGAAGAGATAATTAACCAGATCCCTTGCGCCTGCAGATCGTCCACCAGCGGACCGTGCTGGATTTCAGTGCTATAGCCGGCTTCTTCCAGCTTTTCCGCCAGATGCTCTGCTACATATTCCGCACTGCCCAGGGTGCTGCCGCTGATAAGTGTAATGTCTGCCAT"
+    },
+    ...
+}
 ```
