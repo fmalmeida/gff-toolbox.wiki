@@ -7,3 +7,7 @@ gff-toolbox is a compendium of useful scripts that enable a quick exploration of
 ## Installation
 
 This package can be used without installation or installed via pip or conda. Remember, when not installing it via conda you must make sure that the dependencies are properly installed.
+
+## Test cases
+
+We provide in the help message a few examples on how to executed the commands. Additionally, so that users can better understand the results of each command, it is provided two datasets to be used as test cases in [the `test` directory](https://github.com/fmalmeida/gff-toolbox/tree/master/test). However, we also provide in this wiki an examplification of the commands execution and results.
