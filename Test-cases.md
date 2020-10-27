@@ -140,3 +140,34 @@ gff-toolbox convert -i Kp_ref.gff -f json --fasta Kpneumoniae_genome.fasta
     ...
 }
 ```
+
+## gff-toolbox plot
+
+This commands enables a fast visualization of genomic regions based on one (or multiple) GFF annotations with [DNA features viewer package](https://github.com/Edinburgh-Genome-Foundry/DnaFeaturesViewer).
+
+### Plotting from a single GFF file
+
+```bash
+## Plotting CDS and/or rRNA features found inside the region between base 1 and 10000 from
+## contig_1_segment0 sequence. Without much customization. Giving a custom label for the
+## genes to appear in the legend and giving a different legend title.
+gff-toolbox plot -i Kp_ref.gff --contig NC_016845.1 --feature CDS,rRNA --start 10000 --end 20000 -l "Generic features (CDS and rRNAs)" -t "Kp annotation"
+```
+
+<p align="center">
+<img src="https://github.com/fmalmeida/gff-toolbox/raw/master/images/example_plot_1.png" alt="logo" width="1000px"/>
+</p>
+
+### Plotting with multiple GFF files
+
+```bash
+## Plotting CDS, rRNA and tRNA features with different colors. Setting the genomic region
+## in NC_016845.1:10000-20000. Checkout the example fofn file to understand it better.
+gff-toolbox plot -f kp_gffs.fofn --start 10000 --end 20000 --contig NC_016845.1 -t "Kp annotation" --feature CDS,rRNA,tRNA
+```
+
+<p align="center">
+<img src="https://github.com/fmalmeida/gff-toolbox/raw/master/images/example_plot_2.png" alt="logo" width="1000px"/>
+</p>
+
+> The fofn file format for plotting with genomic regions with multiple GFFs can be checked [here](https://github.com/fmalmeida/gff-toolbox/blob/master/test/kp_gffs.fofn).
