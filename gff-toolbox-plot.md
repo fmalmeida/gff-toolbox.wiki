@@ -128,6 +128,5 @@ to
 
 ```bash
 [...] ID=cds-YP_005224301.1;Parent=gene-KPHS_00010;Dbxref=Genbank:YP_005224301.1,GeneID:11849782;Name=YP_005224301.1;gbkey=CDS;locus_tag=KPHS_00010;protein_id=YP_005224301.1;transl_table=11
-...
 ```
 > Note that we removed the "product" key from the 9th column. Thus, if plotting the "product" key as labels, this gene will not have a label since this key does not exist in the GFF.
