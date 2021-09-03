@@ -60,6 +60,7 @@ options:
     --height=<height>                       Plot height ratio. [Default: 5].
 
     -o, --output=<png_out>                  Output PNG filename. [Default: ./out.png].
+                                            You can output SVG with: "-o out.svg".
 
 example:
 
@@ -101,7 +102,10 @@ gff-toolbox plot -i Kp_ref.gff --contig NC_016845.1 --feature CDS,rRNA --start 1
 ```bash
 ## Plotting CDS, rRNA and tRNA features with different colors. Setting the genomic region
 ## in NC_016845.1:10000-20000. Checkout the example fofn file to understand it better.
-gff-toolbox plot -f kp_gffs.fofn --start 10000 --end 20000 --contig NC_016845.1 -t "Kp annotation" --feature CDS,rRNA,tRNA
+## saving as svg
+gff-toolbox plot -f kp_gffs.fofn \
+   --start 10000 --end 20000 --contig NC_016845.1 -t "Kp annotation" \
+   --feature CDS,rRNA,tRNA -o plot.svg
 ```
 
 <p align="center">
