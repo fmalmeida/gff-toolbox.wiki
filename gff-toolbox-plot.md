@@ -116,47 +116,18 @@ gff-toolbox plot -f kp_gffs.fofn \
 
 ### Removing gene labels
 
-If you do not want a gene label to appear you must remove the value from the target GFF. For instance, given the GFF below:
+If you do not want a gene label to appear you must remove the value from the target GFF. Supposing you're plotting the "product" key from the GFF as the gene labels, in order to remove these label from specific features/genes you must remove this key from the GFF.
+
+For example, the attributes column from the target genes goes from:
 
 ```bash
-NC_016845.1	RefSeq	CDS	382	822	.	-	0	ID=cds-YP_005224301.1;Parent=gene-KPHS_00010;Dbxref=Genbank:YP_005224301.1,GeneID:11849782;Name=YP_005224301.1;gbkey=CDS;locus_tag=KPHS_00010;product=flavodoxin;protein_id=YP_005224301.1;transl_table=11
-NC_016845.1	RefSeq	CDS	922	1380	.	-	0	ID=cds-YP_005224302.1;Parent=gene-KPHS_00020;Dbxref=Genbank:YP_005224302.1,GeneID:11849790;Name=YP_005224302.1;gbkey=CDS;locus_tag=KPHS_00020;product=DNA-binding transcriptional regulator AsnC;protein_id=YP_005224302.1;transl_table=11
-NC_016845.1	RefSeq	CDS	1532	2524	.	+	0	ID=cds-YP_005224303.1;Parent=gene-KPHS_00030;Dbxref=Genbank:YP_005224303.1,GeneID:11849897;Name=YP_005224303.1;gbkey=CDS;locus_tag=KPHS_00030;product=asparagine synthetase AsnA;protein_id=YP_005224303.1;transl_table=11
-...
+[...] ID=cds-YP_005224301.1;Parent=gene-KPHS_00010;Dbxref=Genbank:YP_005224301.1,GeneID:11849782;Name=YP_005224301.1;gbkey=CDS;locus_tag=KPHS_00010;product=flavodoxin;protein_id=YP_005224301.1;transl_table=11
 ```
 
-Supposing you're plotting the "product" key from the GFF as the gene labels, in order to remove these label from specific features/genes you must remove this key from the GFF. This can be done in two ways:
-
-1. Entirely remove the key
-
-> The feature goes from
+to
 
 ```bash
-NC_016845.1	RefSeq	CDS	382	822	.	-	0	ID=cds-YP_005224301.1;Parent=gene-KPHS_00010;Dbxref=Genbank:YP_005224301.1,GeneID:11849782;Name=YP_005224301.1;gbkey=CDS;locus_tag=KPHS_00010;product=flavodoxin;protein_id=YP_005224301.1;transl_table=11
+[...] ID=cds-YP_005224301.1;Parent=gene-KPHS_00010;Dbxref=Genbank:YP_005224301.1,GeneID:11849782;Name=YP_005224301.1;gbkey=CDS;locus_tag=KPHS_00010;protein_id=YP_005224301.1;transl_table=11
 ...
 ```
-
-> To
-
-```bash
-NC_016845.1	RefSeq	CDS	382	822	.	-	0	ID=cds-YP_005224301.1;Parent=gene-KPHS_00010;Dbxref=Genbank:YP_005224301.1,GeneID:11849782;Name=YP_005224301.1;gbkey=CDS;locus_tag=KPHS_00010;protein_id=YP_005224301.1;transl_table=11
-...
-```
-> if plotting the "product" key as labels, this gene will not have a label since this key does not exist in the GFF
-
-2. Or you can only remove the value
-
-> The feature goes from
-
-```bash
-NC_016845.1	RefSeq	CDS	382	822	.	-	0	ID=cds-YP_005224301.1;Parent=gene-KPHS_00010;Dbxref=Genbank:YP_005224301.1,GeneID:11849782;Name=YP_005224301.1;gbkey=CDS;locus_tag=KPHS_00010;product=flavodoxin;protein_id=YP_005224301.1;transl_table=11
-...
-```
-
-> To
-
-```bash
-NC_016845.1	RefSeq	CDS	382	822	.	-	0	ID=cds-YP_005224301.1;Parent=gene-KPHS_00010;Dbxref=Genbank:YP_005224301.1,GeneID:11849782;Name=YP_005224301.1;gbkey=CDS;locus_tag=KPHS_00010;product=;protein_id=YP_005224301.1;transl_table=11
-...
-```
-> if plotting the "product" key as labels, this gene will not have a label since this key does not exist in the GFF
+> Note that we removed the "product" key from the 9th column. Thus, if plotting the "product" key as labels, this gene will not have a label since this key does not exist in the GFF.
